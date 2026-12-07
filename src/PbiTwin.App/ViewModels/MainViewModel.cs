@@ -495,10 +495,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             }
 
             SelectedInstance = Instances.FirstOrDefault(i => i.Model is not null);
-            if (Instances.Count == 0)
-            {
-                MatchStatus = "No running Power BI Desktop found. Open your .pbip in Power BI Desktop, then refresh.";
-            }
+            UpdateMatch();
         }
         finally
         {
@@ -548,6 +545,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         if (SelectedInstance?.Model is not { } model || _projectModel is null)
         {
             IsMatched = false;
+            MatchStatus = Instances.Count == 0
+                ? "No running Power BI Desktop found. Open your .pbip in Power BI Desktop, then refresh."
+                : SelectedInstance?.Model is null
+                    ? "Choose the running model in the list above."
+                    : "Now choose the .pbip file of the same report (Browse…). Both are needed: the data comes from Desktop, the measures and report from the project folder.";
             return;
         }
 

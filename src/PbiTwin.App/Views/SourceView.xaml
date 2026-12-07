@@ -9,7 +9,7 @@
         </StackPanel>
 
         <StackPanel DockPanel.Dock="Bottom">
-            <TextBlock Style="{StaticResource Label}" Text="2. Project folder (.pbip) of the same report" />
+            <TextBlock Style="{StaticResource Label}" Text="2. And the .pbip file of the same report (both are needed)" />
             <DockPanel>
                 <Button DockPanel.Dock="Right" Content="Browse…" Command="{Binding BrowsePbipCommand}" Margin="8,0,0,0" />
                 <TextBox Text="{Binding PbipPath, Mode=OneWay}" IsReadOnly="True" />
@@ -34,7 +34,7 @@
         <DockPanel Margin="0,0,0,8">
             <DockPanel DockPanel.Dock="Top">
                 <Button DockPanel.Dock="Right" Content="Refresh" Command="{Binding RefreshInstancesCommand}" />
-                <TextBlock Style="{StaticResource Label}" Text="1. Running Power BI Desktop models" Margin="0,0,0,6" VerticalAlignment="Center" />
+                <TextBlock Style="{StaticResource Label}" Text="1. The report running in Power BI Desktop" Margin="0,0,0,6" VerticalAlignment="Center" />
             </DockPanel>
             <ListBox ItemsSource="{Binding Instances}" SelectedItem="{Binding SelectedInstance}" BorderBrush="{StaticResource Line}" MinHeight="120">
                 <ListBox.ItemTemplate>
