@@ -211,6 +211,18 @@ public class RewriterTests
     }
 
     [Fact]
+    public void A_filter_on_a_calculated_column_does_not_keep_an_original_value()
+    {
+        // A calculated column has no rule: in the twin it is computed from anonymized data, so a filter literal on it
+        // that equals an original value of another column must not survive (found on a real report).
+        Rule? RuleOf(string? table, string column) => column == "Notes" ? Rule.Keep : null;
+        var lit = new LiteralRewriter(Known(), ruleOf: RuleOf);
+
+        Assert.NotEqual("Kyiv", lit.MapLiteral("Kyiv", null, "City Group", "filter"));
+        Assert.Equal("Kyiv", lit.MapLiteral("Kyiv", null, "Notes", "filter"));
+    }
+
+    [Fact]
     public void Leak_scan_ignores_base64_images()
     {
         var dir = Directory.CreateTempSubdirectory().FullName;

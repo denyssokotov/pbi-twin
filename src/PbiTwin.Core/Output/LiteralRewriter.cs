@@ -140,8 +140,10 @@ public sealed partial class LiteralRewriter
         // another column happens to hold the same word.
         // A column that is rewritten (a label, a city, ...) is different: a value it does not hold still is an original
         // value of another column, so it is replaced and the filter stays as empty as it was.
+        // A column that has no rule at all (a calculated column, a column of a calculated table) is computed from the
+        // anonymized data in the twin, so its values are pseudonyms too and the literal is replaced as well.
         if (column is not null && _known.TryGetValue(value, out var owners) && !OwnedBy(owners, table, column)
-            && !(_ruleOf?.Invoke(table, column) is { } rule && Rules.ReplacesText(rule)))
+            && KeepsText(table, column))
         {
             return value;
         }
@@ -169,6 +171,9 @@ public sealed partial class LiteralRewriter
         Count(location, count);
         return result;
     }
+
+    private bool KeepsText(string? table, string column) =>
+        _ruleOf is null || _ruleOf(table, column) is { } rule && !Rules.ReplacesText(rule);
 
     private static bool OwnedBy(Dictionary<Domain, string> owners, string? table, string column) =>
         owners.Keys.Any(d => d.Columns.Any(c => c.Name == column && (table is null || c.Table == table)));

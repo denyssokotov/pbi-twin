@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12
+
+- Fixed a leak found on a real report: a report filter on a calculated column (or a column of a calculated table) kept its value when that value was also an original value of another column (e.g. a status). Such columns are computed from the anonymized data in the twin, so the filter value is now replaced too, and the filter keeps working.
+- Source step: the status no longer says "No running Power BI Desktop found" after a refresh has found the model, and the labels say that both the running report and its `.pbip` file are needed.
+
 ## 0.1.11
 
 - Build tooling only, no change to the program: GitHub Actions `checkout` 7.0.1 and `setup-dotnet` 6.1.0 (pinned to commit SHAs that were checked against the official release tags). `checkout` 7 also blocks fork pull requests in `pull_request_target` workflows.
