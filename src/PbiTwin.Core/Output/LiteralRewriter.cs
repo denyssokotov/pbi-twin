@@ -131,7 +131,9 @@ public sealed partial class LiteralRewriter
 
         // Images are stored inline as data URIs (button backgrounds, logos). Their base64 text is not data, and a
         // "word" replaced inside it would corrupt the picture.
-        if (value.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+        // Icons are also built in DAX from pieces of SVG markup ("data:image/svg+xml;utf8," & "<svg ...>"); a word
+        // replaced inside the markup (a colour name, a style) breaks the picture.
+        if (value.StartsWith("data:", StringComparison.OrdinalIgnoreCase) || IsMarkup(value))
         {
             return value;
         }
@@ -171,6 +173,10 @@ public sealed partial class LiteralRewriter
         Count(location, count);
         return result;
     }
+
+    private static bool IsMarkup(string value) =>
+        value.Contains("<svg", StringComparison.OrdinalIgnoreCase) || value.Contains("xmlns", StringComparison.OrdinalIgnoreCase)
+        || value.TrimStart().StartsWith('<') && value.TrimEnd().EndsWith('>');
 
     private bool KeepsText(string? table, string column) =>
         _ruleOf is null || _ruleOf(table, column) is { } rule && !Rules.ReplacesText(rule);

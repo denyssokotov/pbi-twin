@@ -211,6 +211,15 @@ public class RewriterTests
     }
 
     [Fact]
+    public void Svg_markup_in_dax_is_not_touched()
+    {
+        var lit = new LiteralRewriter(Known());
+        var dax = "\"data:image/svg+xml;utf8,\" & \"<svg xmlns='http://www.w3.org/2000/svg'><text>Kyiv</text></svg>\" & \"<path d='M0 0' class='Kyiv'/>\"";
+
+        Assert.Equal(dax, lit.RewriteDax(dax, "m"));
+    }
+
+    [Fact]
     public void A_filter_on_a_calculated_column_does_not_keep_an_original_value()
     {
         // A calculated column has no rule: in the twin it is computed from anonymized data, so a filter literal on it
